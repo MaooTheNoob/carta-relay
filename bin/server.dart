@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart' as io;
@@ -109,7 +110,7 @@ void main() async {
   router.get('/join/<code>', (Request req, String code) => _joinHandler(code)(req));
   router.get('/health', (Request req) => Response.ok('OK'));
 
-  final port = int.tryParse(const String.fromEnvironment('PORT', defaultValue: '8080')) ?? 8080;
+  final port = int.tryParse(Platform.environment['PORT'] ?? '8080') ?? 8080;
   final server = await io.serve(router.call, '0.0.0.0', port);
   print('[relay] Listening on port ${server.port}');
 }
