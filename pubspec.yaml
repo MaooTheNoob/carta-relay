@@ -1,0 +1,11 @@
+name: carta_relay
+description: Relay server for CARTA online multiplayer
+version: 1.0.0
+
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  shelf: ^1.4.1
+  shelf_router: ^1.1.4
+  shelf_web_socket: ^2.0.0
